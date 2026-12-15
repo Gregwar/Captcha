@@ -364,7 +364,7 @@ class CaptchaBuilder implements CaptchaBuilderInterface
 
         shell_exec("convert " . escapeshellarg($tempj) . " " . escapeshellarg($tempp));
         if (!file_exists($tempp)) {
-            if (!file_exists($tempj)) {
+            if (file_exists($tempj)) {
                 @unlink($tempj);
             }
 
